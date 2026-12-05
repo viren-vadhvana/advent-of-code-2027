@@ -11,7 +11,7 @@ import helpers as h
 def solution1(data):
     return data
 
-def solution1(data):
+def solution2(data):
     return data
 
 if __name__ == "__main__":

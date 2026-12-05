@@ -30,9 +30,10 @@ def load_as_chars(file):
     
 def load_as_str(file):
     """
-    returns as a string
+    returns as a single string
     """
-    return open(file, "r").read()
+    with open(file, "r") as f:
+        return "".join(f.read().splitlines())
 
 
 def load_as_2d_chars(file):
@@ -49,4 +50,32 @@ def load_as_2d_chars(file):
     with open(file, "r") as f:
         return [list(line) for line in f.read().splitlines()]
     
+def load_as_strs(file):
+    """
+    returns a list of strings
 
+    abba
+    bde
+    cde
+    
+    becomes
+
+    ['abba', 'bde', 'cde']
+    """
+    with open(file, "r") as f:
+        return f.read().splitlines()
+    
+def load_as_splitby_space(file):
+    """
+    returns a list of strings split by space
+
+    a b c
+    d e f
+
+    becomes
+
+    [['a', 'b', 'c'], ['d', 'e', 'f']]
+    """
+    with open(file, "r") as f:
+        return [line.split() for line in f.read().splitlines()]
+    
